@@ -36,6 +36,8 @@ Defines the class **Robot** which holds several parameters for the robot such as
 
 * LEDs **leds**
 
+* Line_Following **line_following**
+
 ##### Public Methods:
 
 * void **input_restart_parameters**(int baskets_delivered, string delivery_zone) -- Allows for key parameters to be reentered post-restart.
@@ -102,12 +104,15 @@ Defines several classes for each major component of the Robot which offer method
 
 
 ## Motor.cpp
-* float **speed_calibration_factor** - if required, assume both motors have a linear _speed_ vs. _speed_command_ relationship, and specify a constant calibration factor so that the ratio of the calibration factors is the ratio of the slopes of the two slop curves for the two motors. Set equal to 1 if calibration hasn't been performed
+* int **motor_command_code** - (check if actually int?) The command code for this motor; to be used instead of MOTOR_1_GO in rlink.command(MOTOR_1_GO).
+
+* float **speed_calibration_factor** - if required, assume both motors have a linear _speed_ vs. _speed_command_ relationship, and specify a constant calibration factor so that the ratio of the calibration factors is the ratio of the slopes of the two slop curves for the two motors. Set equal to 1 if calibration hasn't been performed.
 
 * float **acceleration_calibration_factor** - as above but for the speed ramp of the motors.
 
 * float **orientation** - set equal to 1 if motor mounted the 'right' way around; set equal to -1 if the 'wrong' way around. If -1 make every commanded speed reverse direction.
 ### class Driving_Motor:
+
 ##### Public Methods:
 * void **drive_forward**(float speed) - Make the motor drive at a desired speed, where _speed_ is in the range [0, 1.0]. This allows for calibrated mapping to 'command speeds' instructions send to the motor.
 * void **drive_backward**(float speed) - Make the motor drive at a desired speed in the reverse direction, where _speed_ is in the range [0, 1.0].
@@ -117,5 +122,33 @@ Defines several classes for each major component of the Robot which offer method
 Algorithms for line_following, turns, e.t.c.
 
 ### class Line_Following
-##### Data M
-int **follow_line**(float speed, float ramp, int num_intersections_to_ignore) -
+##### Data Members:
+* Driving_Motor **left_motor**
+* Driving_Motor **right_motor**
+* float **current_speed**
+* float **current_ramp**
+##### Public Methods:
+* void **follow_line**(float speed, float ramp, int num_intersections_to_ignore, bool keep_driving_after_last) - follow the line until certain number of intersections have been crossed.
+   * int **num_intersections_to_ignore** - integer number of intersection to pass over. For example, to stop at the nearest intersection set **num_intersections_to_ignore** = 0.
+   * bool keep_driving_after_last - whether to stop the motors when the final intersection is reached. Stopping might not be desirable as it would be a waste of time, and calling some other method for aligning with the intersection might be preferable.
+* void **align_with_intersection**() - keep on driving for a pre-calibrated until the drive axis is over the intersection and stop.
+* void **turn**(int degrees) - activate the motors in opposite directions to turn by 90, 180, -90 or -180 degrees (clockwise), until the line-following sensor 'hits' the desired line.
+* void **follow_line_reverse**(float speed, float ramp)
+
+### class Line_Sensor_Reading:
+* int **sensor_reading** - 8 bits of the sensor reading.
+##### Public Method:
+* int **front_left**() - 1 or 0, the reading of the front left sensor.
+* int **front_right**() - as before.
+* int **back_left**() - as before.
+* int **back_right**() - as before.
+
+### class Line_Sensors
+##### Data Members:
+* int **address** 
+
+##### Public Methods:
+* Line_Sensor_Reading read_sensor_input() - Read the sensor input and return a Line_Sensor_Reading
+
+## Map Layout
+![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
