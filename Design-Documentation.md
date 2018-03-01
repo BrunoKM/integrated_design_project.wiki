@@ -182,7 +182,12 @@ PCB1 and PCB2 have distinct addresses.
 * Bit 6 - 7 : LEDs to signal colour detection (**write only**)
 
 ## Analog I/O:
+* ADC 4 : LDR (Light Dependent Resistor) for colour classification.
+* ADC 0 : LDR (Light Dependent Resistor) for colour classification.
 
-
+## Motors:
+* MOTOR_1 - Left driving motor.
+* MOTOR_2 - Right driving motor.
+* MOTOR_0 - Reservoir motor.
 # Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
