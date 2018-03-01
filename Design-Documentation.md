@@ -8,10 +8,7 @@ The software for executing the task will be split between the following files:
 The file containing the **main** function. Here, the overall strategy for the execution sequence is laid out by interacting with the high level interface of the **Robot** class.
 
 ## restart_execution.cpp
-A separate file to **execute_task.cpp** containing a **main** function. Called after an emergency restart; prompts user for:
-* Number of baskets delivered
-* Delivery zone ("d1" or "d2")
-* Time left.
+A separate file to **execute_task.cpp** containing a **main** function. Reads from a savefile the time at the start of task execution, delivery zone, number of baskets already delivered and the basket composition.
 
 ## Robot.cpp
 Defines the class **Robot** which holds several parameters for the robot such as position, basket composition, e.t.c. , and defines high-level methods to provide an interface for executing general tasks such as moving from A to B, or dropping eggs off.
