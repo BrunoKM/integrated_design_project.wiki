@@ -151,5 +151,18 @@ Algorithms for line_following, turns, e.t.c.
 ##### Public Methods:
 * Line_Sensor_Reading read_sensor_input() - Read the sensor input and return a Line_Sensor_Reading
 
+# BoM
+| **File**      | **Classes**   | **Est. Line of Code**  |
+| ------------- |:-------------:| -----:|
+| execute_task.cpp      | 0| 200 |
+| restart_execution.cpp     | 0      |   250 |
+| Robot.cpp | 3      |    1200 |
+|Components.cpp	|4	|400|
+|Motors.cpp	|1	|200|
+|Line_Following.cpp	|2	|600|
+|header.h	|-	|100|
+		
+| |	**Sum:**|	2950|
+
 # Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
