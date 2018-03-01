@@ -161,7 +161,7 @@ Algorithms for line_following, turns, e.t.c.
 |Motors.cpp	|1	|200|
 |Line_Following.cpp	|2	|600|
 |header.h	|-	|100|
-| |	Sum: |	2950|
+| |	**Sum:** |	2950|
 
 # Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
