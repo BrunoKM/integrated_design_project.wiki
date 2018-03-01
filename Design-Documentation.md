@@ -86,7 +86,7 @@ Defines several classes for each major component of the Robot which offer method
 * const int **address**
 ##### Public Methods:
 * void **reset**() - Turns all LEDs off
-* void **update_leds**(Eggs delivery_reservoir) - Update the output LEDs to encode the current composition.
+* void **update_leds**(Egg egg) - Update the output LEDs to encode the egg being detected.
 
 ### class Scoop:
 * const int **address** - the pin address of the scoop actuator
@@ -160,8 +160,11 @@ Algorithms for line_following, turns, e.t.c.
 |Components.cpp	|4	|400|
 |Motors.cpp	|1	|200|
 |Line_Following.cpp	|2	|600|
-|header.h	|-	|100|
-| |	**Sum:** |	2950|
+|Components.h	|-	|50|
+|Motors.h	|-	|50|
+|line_following.h	|-	|50|
+|Robot.h	|-	|100|
+| |	**Sum:** |	3100|
 
 ## I2C I/O
     Note: I2C addresses can be set using jumper caps.
