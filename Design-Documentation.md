@@ -128,13 +128,25 @@ Algorithms for line_following, turns, e.t.c.
 * Driving_Motor **right_motor**
 * float **current_speed**
 * float **current_ramp**
+* char **direction** - line-following either forwards 'f' or backwards 'b'
+* char **back_last_to_the** - either 'l' or 'r'. If the last reading other than 00 from the rear line-following sensors was with the rear being to the left of the line, **back_last_to_the** equals 'l'. Otherwise, equals 'r'.
+* char **front_last_to_the** - either 'l' or 'r'. If the last reading other than 00 from the front sensors was with the rear being to the left of the line, **back_last_to_the** equals 'l'. Otherwise, equals 'r'.
+
 ##### Public Methods:
 * void **follow_line**(float speed, float ramp, int num_intersections_to_ignore, bool keep_driving_after_last) - follow the line until certain number of intersections have been crossed.
    * int **num_intersections_to_ignore** - integer number of intersection to pass over. For example, to stop at the nearest intersection set **num_intersections_to_ignore** = 0.
    * bool keep_driving_after_last - whether to stop the motors when the final intersection is reached. Stopping might not be desirable as it would be a waste of time, and calling some other method for aligning with the intersection might be preferable.
+   * Internally keeps track of the time for which the direction-leading sensors have been returning 00 using the stopwatch class. This allows for reversing for this amount of time if the robot has been lost.
+
 * void **align_with_intersection**() - keep on driving for a pre-calibrated until the drive axis is over the intersection and stop.
 * void **turn**(int degrees) - activate the motors in opposite directions to turn by 90, 180, -90 or -180 degrees (clockwise), until the line-following sensor 'hits' the desired line.
 * void **follow_line_reverse**(float speed, float ramp)
+Private methods:
+* int **is_on_the_line**() - if the **follow_line** function has been getting 00 readings from the direction-leading sensors for a while, call this function to check that the robot is on the line. Return 1 if true, 0 if false, and 2 if an intersection has been encountered during this procedure.
+
+* int **wiggle_to_line**() - Called after **is_on_the_line**() returns 0 in the **follow_line** function, and the motors are stopped. Wiggle the robot more significantly to find the line. Start the wiggle in the direction of **front_last_to_the** or **back_last_to_the** depending on the driving **direction** of the line following at this instance. Return 1 if successful, 0 if failed. If no line found, return to the original orientation approximately.
+
+* int **reiterate_in_reverse**(float reiterate_for) - Drive in the opposite direction until the direction-leading sensors detect the line again. Do this for **reiterate_for** amount of time. Return 1 if successful. If not line found, return 0 so that follow_line can restart.
 
 ### class Line_Sensor_Reading:
 * int **sensor_reading** - 8 bits of the sensor reading.
@@ -146,7 +158,7 @@ Algorithms for line_following, turns, e.t.c.
 
 ### class Line_Sensors
 ##### Data Members:
-* int **address** 
+* int **address**
 
 ##### Public Methods:
 * Line_Sensor_Reading read_sensor_input() - Read the sensor input and return a Line_Sensor_Reading
@@ -191,3 +203,8 @@ PCB1 and PCB2 have distinct addresses.
 * MOTOR_0 - Reservoir motor.
 # Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
+
+# Demonstration Tasks:
+1. Starting from the starting zone _s_ with the robot pointing in the direction _0°_ follow the line until the intersection _i_. Turn by 90° to the left, and follow the line until intersection _j_. Stop with the drive axis over the intersection _j_ facing the _270°_ direction.
+2. Starting with the robot's driving axis over the _j_ intersection and with the robot facing the _270°_ direction, turn by 90° to the left and realign with the line. Reverse to the collection point and stop with the collecting part of the robot (if using test chassis, this point will be marked with a marker) just under the foremost turntable egg opening (within ±1cm distance).
+3. Starting with robot's driving axis over the _j_ intersection and with the robot facing the _270°_ direction, go straight forward and follow the line. Follow the curve until it ends and 'blindly' go straight until the next line. Realign with it in the _270°_ direction and follow it until the _l_ intersection. Stop with the drive axis over the intersection _l_ facing the _270°_ direction.
