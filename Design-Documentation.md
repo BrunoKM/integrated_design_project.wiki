@@ -151,5 +151,5 @@ Algorithms for line_following, turns, e.t.c.
 ##### Public Methods:
 * Line_Sensor_Reading read_sensor_input() - Read the sensor input and return a Line_Sensor_Reading
 
-## Map Layout
+# Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
