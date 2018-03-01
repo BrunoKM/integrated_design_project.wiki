@@ -1,3 +1,4 @@
+# Overall Strategy Flowchart
 ![Flow Chart](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/flowwy_chart.png)
 
 # Software components overview:
