@@ -163,5 +163,23 @@ Algorithms for line_following, turns, e.t.c.
 |header.h	|-	|100|
 | |	**Sum:** |	2950|
 
+## I2C I/O
+    Note: I2C addresses can be set using jumper caps.
+PCB1 and PCB2 have distinct addresses.
+### PCB1:
+* Bit 0 - 3 : Line following sensor readings (**read only**)
+* Bit 4 : IR LED for beacon communication (**write only**)
+* Bit 5 : IR Phototransistor for beacon communication (**read only**)
+* Bit 6 : 7 - unused
+
+### PCB2: 
+* Bit 0 - 1 : Persistent microswitches; stay **ON** after microswitch triggered, have to be reset by software (**read and write**).
+* Bit 2 - 4 : Instantaneous microswitches; do not have to be reset in software (**read only**).
+* Bit 5 : Scoop actuator control (**write only**)
+* Bit 6 - 7 : LEDs to signal colour detection (**write only**)
+
+## Analog I/O:
+
+
 # Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
