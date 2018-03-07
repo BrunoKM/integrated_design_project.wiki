@@ -201,6 +201,16 @@ PCB1 and PCB2 have distinct addresses.
 # Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
 
+# Egg type indication
+The type of the egg detected by the colour sensor is indicated by 2 LEDs. The following table shows how the egg types are encoded.
+
+| **Colour**      | **Size**   | **LED 1 state** | **LED 2 state**  |
+| ------------- |:-------------:| -----:|----------:|
+| Blue (b)| Small (0) | 0 | 0 |
+| Yellow (y)| Small (0) | 0 | 1 |
+| Pink (p)| Large (1) | 1 | 0 |
+| Yellow (y)| Large (1) | 1 | 1 |
+
 # Demonstration Tasks:
 1. Starting from the starting zone _s_ with the robot pointing in the direction _0°_ follow the line until the intersection _i_. Turn by 90° to the left, and follow the line until intersection _j_. Stop with the drive axis over the intersection _j_ facing the _270°_ direction.
 2. Starting with the robot's driving axis over the _j_ intersection and with the robot facing the _270°_ direction, turn by 90° to the left and realign with the line. Reverse to the collection point and stop with the collecting part of the robot (if using test chassis, this point will be marked with a marker) just under the foremost turntable egg opening (within ±1cm distance).
