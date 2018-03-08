@@ -200,6 +200,11 @@ PCB1 and PCB2 have distinct addresses.
 * MOTOR_0 - Reservoir motor.
 # Map Layout
 ![Table Map](https://github.com/BrunoKM/integrated_design_project/blob/master/design_files/software_map.png)
+In order to allow for the type used in switch statements (integral values), the following changes have been made to the naming of the areas of the map.
+* d1 -> d
+* d2 -> e
+* d3 -> f
+* c2 -> c
 
 # Egg type indication
 The type of the egg detected by the colour sensor is indicated by 2 LEDs. The following table shows how the egg types are encoded.
