@@ -180,9 +180,28 @@ Private methods:
 PCB1 and PCB2 have distinct addresses.
 ### PCB1:
 * Bit 0 - 3 : Line following sensor readings (**read only**)
+* Bit 4: Scoop Actuator
 * Bit 4 : IR LED for beacon communication (**write only**)
 * Bit 5 : IR Phototransistor for beacon communication (**read only**)
 * Bit 6 : 7 - unused
+
+
+PCB1
+Bit 0-3 Line following (READ)
+Bit 4 scoop actuator (WRITE)
+
+PCB2
+Bit 0-1 Contact flip flops (READ)
+Bit 2-3 Contact flip flops reset (WRITE)
+Bit 4-5 Debouncing switches front back (READ)
+Bit 6-7 LEDS for signalling detected colour and size (WRITE)
+
+
+PIC - address 2
+
+ADC0 infrared
+ADC1-2 ldrs
+
 
 ### PCB2: 
 * Bit 0 - 1 : Persistent microswitches; stay **ON** after microswitch triggered, have to be reset by software (**read and write**).
@@ -220,3 +239,15 @@ The type of the egg detected by the colour sensor is indicated by 2 LEDs. The fo
 1. Starting from the starting zone _s_ with the robot pointing in the direction _0°_ follow the line until the intersection _i_. Turn by 90° to the left, and follow the line until intersection _j_. Stop with the drive axis over the intersection _j_ facing the _270°_ direction.
 2. Starting with the robot's driving axis over the _j_ intersection and with the robot facing the _270°_ direction, turn by 90° to the left and realign with the line. Reverse to the collection point and stop with the collecting part of the robot (if using test chassis, this point will be marked with a marker) just under the foremost turntable egg opening (within ±1cm distance).
 3. Starting with robot's driving axis over the _j_ intersection and with the robot facing the _270°_ direction, go straight forward and follow the line. Follow the curve until it ends and 'blindly' go straight until the next line. Realign with it in the _270°_ direction and follow it until the _l_ intersection. Stop with the drive axis over the intersection _l_ facing the _270°_ direction.
+
+## Tests Currently Passed:
+* Microswitch Input
+* Motor Order
+* Starting beacon code
+
+## Things to do for Mechanical:
+* Extend the rear line sensors with washers
+* Move all the line sensors to the outside of the line.
+* Tighten the microcontroller to the chasis
+* Tighten the wheels so that they don't fall off.
+* Mount the starting beacon code diode
