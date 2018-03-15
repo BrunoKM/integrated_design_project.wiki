@@ -244,10 +244,13 @@ The type of the egg detected by the colour sensor is indicated by 2 LEDs. The fo
 * Microswitch Input
 * Motor Order
 * Starting beacon code
+* Colour detection (LED needs fixing)
 
 ## Things to do for Mechanical:
 * Extend the rear line sensors with washers
 * Move all the line sensors to the outside of the line.
-* Tighten the microcontroller to the chasis
+* Tighten the microcontroller to the chassis (it's super unstable rn)
 * Tighten the wheels so that they don't fall off.
-* Mount the starting beacon code diode
+* Mount the starting beacon code diode.
+* Scoop still too low, needs more cutting
+* Our motors sometimes make beautiful sound of switching gears without a clutch. Would be good to figure out why.
