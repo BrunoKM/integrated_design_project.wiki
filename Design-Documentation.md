@@ -241,10 +241,11 @@ The type of the egg detected by the colour sensor is indicated by 2 LEDs. The fo
 3. Starting with robot's driving axis over the _j_ intersection and with the robot facing the _270°_ direction, go straight forward and follow the line. Follow the curve until it ends and 'blindly' go straight until the next line. Realign with it in the _270°_ direction and follow it until the _l_ intersection. Stop with the drive axis over the intersection _l_ facing the _270°_ direction.
 
 ## Tests Currently Passed:
-* Microswitch Input
-* Motor Order
-* Starting beacon code
-* Colour detection (LED needs fixing)
+* Contact Flip Flops
+*/ Microswitch Input
+*/ Motor Order
+*/ Starting beacon code
+*/ Colour detection (LED needs fixing)
 
 ## Things to do for Mechanical:
 * Extend the rear line sensors with washers
